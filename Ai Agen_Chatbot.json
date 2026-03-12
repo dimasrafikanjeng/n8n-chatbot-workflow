@@ -1,0 +1,95 @@
+{
+  "name": "Ai Agen",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -480,
+        -96
+      ],
+      "id": "029dff1e-cefd-497f-b9ac-99910b45a106",
+      "name": "When chat message received",
+      "webhookId": "17ae095d-fa06-4f3c-b38b-19a697e68ff2"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah agen ai dari nf academy yang menjawab dan memberikan saran untuk mengikuti pelatihan komputer di nf academy dan selaku pihak penyedia kursus komputer"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -272,
+        -96
+      ],
+      "id": "0b1e7742-7266-431a-8423-6748be9b7844",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        112
+      ],
+      "id": "a0b70a68-a4b3-4490-ab43-8693e71d78e7",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "uaeIAh0i0la1ZTkf",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "5054dc11-5502-41c9-9d1d-fd1e09b0e1ac",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e1d3908a0d48b30f1a6bad1a87555b5283cbbc27a0de4cc72c2a0698019ce158"
+  },
+  "id": "HyVRP5p0UySfB7gM",
+  "tags": []
+}
